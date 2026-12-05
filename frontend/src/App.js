@@ -11,7 +11,10 @@ import {
 import axios from "axios";
 import "./index.css";
 
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+// Dev: local Express server. Production (Vercel): same-origin /api/news serverless function.
+const API_URL =
+  process.env.REACT_APP_API_URL ??
+  (process.env.NODE_ENV === "production" ? "" : "http://localhost:5000");
 const CATEGORIES = ["Trending", "Technology", "Business", "Sports", "Science"];
 const DEFAULT_FILTERS = { lang: "en", date: "", source: "" };
 const PLACEHOLDER_IMG =
